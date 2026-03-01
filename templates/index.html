@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Finance Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <h2>💰 Personal Finance Tracker</h2>
+
+    <input type="number" id="amount" placeholder="Amount">
+    <input type="text" id="category" placeholder="Category (Food/Travel/etc)">
+    <button onclick="addExpense()">Add Expense</button>
+
+    <h3>All Expenses:</h3>
+    <ul id="expenseList"></ul>
+
+    <h3>Total: ₹ <span id="total">0</span></h3>
+
+    <!-- Your new greet button -->
+    <button onclick="greet()">Click Me</button>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>{{ user.name }}'s Dashboard</h1>
+    <p>Saved So Far: ₹{{ user.saved_amount }}</p>
+    <p>Plan Amount per Month: ₹{{ user.plan_amount }}</p>
+    <p>Plan Duration: {{ user.plan_duration }} months</p>
+    <h2>Add Expense</h2>
+    <form method="POST">
+        <input type="number" name="amount" placeholder="Amount" required>
+        <input type="text" name="category" placeholder="Category" required>
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Expenses</h2>
+    <table border="1">
+        <tr>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+        </tr>
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e.amount }}</td>
+            <td>{{ e.category }}</td>
+            <td>{{ e.date.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>Total Expense: ₹{{ total_expense }}</p>
+</body>
+</html>
